@@ -12,7 +12,7 @@ const products = [
     slug: "amethyst-ring-courage",
     name: "טבעת אמטיסט לאומץ",
     description:
-      "טבעת כסף 925 עם אמטיסט סגול עמוק. נוצרה כפריט יחיד, לקחת איתה כוונה של צעד קדימה.",
+      "טבעת כסף 925 עם אמטיסט סגול עמוק. לקחת איתה כוונה של צעד קדימה.",
     priceAgorot: 48000,
     compareAtAgorot: null as number | null,
     category: "rings",
@@ -29,7 +29,7 @@ const products = [
   {
     slug: "quartz-earrings-joy",
     name: "עגילי קוורץ לשמחה",
-    description: "זוג עגילים קלים עם קוורץ שקוף-זהוב. אור קטן לאוזן, פריט יחיד שלא יחזור.",
+    description: "זוג עגילים קלים עם קוורץ שקוף-זהוב. אור קטן לאוזן.",
     priceAgorot: 32000,
     compareAtAgorot: 38000,
     category: "earrings",
@@ -165,7 +165,7 @@ const products = [
   {
     slug: "moonstone-earrings-joy",
     name: "עגילי מונסטון לשמחה",
-    description: "עגילים עם מונסטון חלבי. אור משתנה לפי היום, פריט יחיד.",
+    description: "עגילים עם מונסטון חלבי. אור משתנה לפי היום.",
     priceAgorot: 36000,
     compareAtAgorot: null,
     category: "earrings",
@@ -199,7 +199,7 @@ const products = [
   {
     slug: "pearl-necklace-connection",
     name: "שרשרת פנינה לחיבור",
-    description: "שרשרת עם פנינה בודדת. הפריט הזה כבר מצא בית — נשמר בארכיון הסטודיו.",
+    description: "שרשרת עם פנינה בודדת.",
     priceAgorot: 72000,
     compareAtAgorot: null,
     category: "necklaces",
@@ -256,8 +256,7 @@ async function main() {
   await prisma.announcement.createMany({
     data: [
       { text: "משלוח חינם בהזמנה מעל 350 ₪", active: true, sort: 0 },
-      { text: "כל תכשיט הוא פריט יחיד בעולם — נמכר פעם אחת", active: true, sort: 1 },
-      { text: "אריזה עם כוונה, יוצאת מהסטודיו אליך", active: true, sort: 2 },
+      { text: "אריזה עם כוונה, יוצאת מהסטודיו אליך", active: true, sort: 1 },
     ],
   });
 
@@ -288,7 +287,7 @@ async function main() {
     shipping_studio_agorot: String(DEFAULT_SHIPPING.studioAgorot),
     free_shipping_threshold_agorot: String(DEFAULT_SHIPPING.freeThresholdAgorot),
     popular_searches: JSON.stringify(DEFAULT_POPULAR_SEARCHES),
-    seo_shop: "תכשיטי אבני חן בעבודת יד, כל פריט יחיד בעולם.",
+    seo_shop: "תכשיטי אבני חן בעבודת יד.",
   };
   for (const [key, value] of Object.entries(settings)) {
     await prisma.siteSetting.upsert({

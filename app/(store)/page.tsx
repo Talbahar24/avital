@@ -1,63 +1,57 @@
-import Link from "next/link";
-import { Polaroid } from "@/components/Polaroid";
+﻿import Link from "next/link";
+import { HeroWomen } from "@/components/HeroWomen";
+import { InstagramFeed } from "@/components/InstagramFeed";
 import { ProductGrid } from "@/components/ProductCard";
 import { TrustBar } from "@/components/TrustBar";
-import { CATEGORIES } from "@/lib/constants";
-import { MEANINGS } from "@/lib/meanings";
-import { prisma } from "@/lib/prisma";
+import { CATEGORIES, SITE } from "@/lib/constants";
+import { getInstagramPosts, instagramUsername } from "@/lib/instagram";
 import { getCatalogProducts } from "@/lib/products";
 
 const categoryImages: Record<string, string> = {
-  rings: "/images/c/ring.jpg",
-  earrings: "/images/c/circle.jpg",
-  necklaces: "/images/c/necklace.jpg",
-  bracelets: "/images/c/bracelet.jpg",
+  rings: "/images/brand/product-placeholder.png",
+  earrings: "/images/brand/product-placeholder.png",
+  necklaces: "/images/brand/product-placeholder.png",
+  bracelets: "/images/brand/product-placeholder.png",
 };
 
 export default async function HomePage() {
-  const [featured, lookbook] = await Promise.all([
+  const [featured, instagram] = await Promise.all([
     getCatalogProducts({ featured: true }),
-    prisma.lookbookPhoto.findMany({ orderBy: { sort: "asc" }, take: 4, include: { product: true } }),
+    getInstagramPosts(instagramUsername(SITE.instagram)).catch(() => []),
   ]);
-  const newest = featured.slice(0, 8);
+  const picks = featured.slice(0, 8);
 
   return (
     <>
-      <section className="hero section wrap" id="top">
-        <div className="hero-grid">
-          <div>
+      <section className="hero hero-home" id="top">
+        <div className="hero-home-grid wrap">
+          <HeroWomen />
+          <div className="hero-copy">
             <h1>
-              פריט אחד
+              JEWELLERY
               <br />
-              בעולם
+              AS ART
             </h1>
-            <p className="script">נולד פעם אחת, נמכר פעם אחת</p>
-            <p className="lead">
-              אני אבי, מעצבת תכשיטים.
-              <br />
-              כל תכשיט אמור להיות יחיד ומיוחד —
-              <br />
-              לכן אני יוצרת רק one piece.
-            </p>
+            <span className="hero-rule" aria-hidden="true" />
+            <p className="lead">תכשיטים כאמנות. נוכחות, אמירה ואופי.</p>
             <div className="btn-row">
-              <Link className="btn" href="/shop">
-                לחנות
+              <Link className="btn-ghost" href="/shop">
+                לצפייה בקולקציות
               </Link>
-              <Link className="btn-secondary" href="/workshops">
-                לסדנה
+              <Link className="btn-ghost" href="/workshops">
+                לתיאום סדנה
               </Link>
             </div>
-          </div>
-          <div className="hero-photos">
-            <img className="arch" src="/images/c/necklace.jpg" alt="שרשרת בעבודת יד על הגוף ובסטודיו" />
-            <img className="round" src="/images/c/avital-smile.png" alt="אביטל וטניק" />
           </div>
         </div>
       </section>
 
       <section className="section wrap">
         <div className="section-head">
-          <h2>מה נולד בסטודיו</h2>
+          <div>
+            <p className="script">תכשיטים עם אופי, כל אחד עם נוכחות משלו</p>
+            <h2>התכשיטים שלנו</h2>
+          </div>
         </div>
         <div className="cat-grid">
           {CATEGORIES.map((cat) => (
@@ -72,67 +66,23 @@ export default async function HomePage() {
       <section className="section wrap">
         <div className="section-head">
           <div>
-            <p className="script">עכשיו על השולחן</p>
-            <h2>חדש בסטודיו</h2>
+            <p className="script">הפריטים האהובים עלינו, שפשוט אי אפשר להתעלם מהם</p>
+            <h2>הנבחרים של הסטודיו</h2>
           </div>
-          <Link className="more-link" href="/shop/new">
-            לכל החדשים
+          <Link className="more-link" href="/shop">
+            לחנות הסטודיו
           </Link>
         </div>
-        <ProductGrid products={newest} tag="חדש" />
-      </section>
-
-      <section className="section wrap">
-        <div className="section-head">
-          <div>
-            <p className="script">אבן עם כוונה</p>
-            <h2>משמעות</h2>
-          </div>
-          <Link className="more-link" href="/meaning">
-            לכל האבנים
-          </Link>
-        </div>
-        <div className="charms">
-          <img className="twine" src="/images/c/twine2.png" alt="" />
-          {MEANINGS.slice(0, 4).map((item) => (
-            <Link key={item.slug} className="charm" href={`/shop?meaning=${item.slug}`}>
-              <img src={item.image} alt="" />
-              <span>{item.label}</span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className="section wrap">
-        <div className="section-head">
-          <div>
-            <p className="script">איך זה יושב</p>
-            <h2>על הגוף</h2>
-          </div>
-          <Link className="more-link" href="/lookbook">
-            ללוקבוק
-          </Link>
-        </div>
-        <div className="look-row">
-          {lookbook.map((photo, index) => (
-            <Polaroid
-              key={photo.id}
-              src={photo.path}
-              alt={photo.alt}
-              rotate={["rot-1", "rot-2", "rot-3", "rot-4"][index]}
-              href={photo.product?.status === "active" ? `/product/${photo.product.slug}` : "/lookbook"}
-            />
-          ))}
-        </div>
+        <ProductGrid products={picks} />
       </section>
 
       <section className="section wrap">
         <div className="workshop-home">
           <div>
             <p className="script">גם ליצור ביחד</p>
-            <h2>סדנאות אבני חן</h2>
+            <h2>סדנאות</h2>
             <p className="lead">
-              חוויה שמחברת אבן, כוונה וידיים. ארבעה שלבים: היכרות, בחירה, יצירה, אריזה.
+              חוויה שמחברת יצירה, כוונה וידיים. ארבעה שלבים: היכרות, בחירה, יצירה, אריזה.
             </p>
             <div className="btn-row">
               <Link className="btn" href="/workshops">
@@ -144,12 +94,12 @@ export default async function HomePage() {
             <li>
               <b>1</b>
               <h3>היכרות</h3>
-              <p>עולם האבנים, התכונות והמשמעות של כל אחת.</p>
+              <p>היכרות עם הסטודיו, החומרים והתהליך.</p>
             </li>
             <li>
               <b>2</b>
               <h3>בחירה</h3>
-              <p>כל משתתפת בוחרת אבן עם כוונה לחייה.</p>
+              <p>כל משתתפת בוחרת כיוון עיצובי עם כוונה אישית.</p>
             </li>
             <li>
               <b>3</b>
@@ -164,6 +114,19 @@ export default async function HomePage() {
           </ol>
         </div>
       </section>
+
+      {instagram.length > 0 ? (
+        <section className="section wrap ig-section" aria-label="Shop our Instagram">
+          <div className="ig-head">
+            <h2>
+              <a href={SITE.instagram} target="_blank" rel="noreferrer">
+                Shop our Instagram
+              </a>
+            </h2>
+          </div>
+          <InstagramFeed posts={instagram} />
+        </section>
+      ) : null}
 
       <TrustBar />
     </>

@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { formatPrice } from "@/lib/format";
-import { meaningLabel } from "@/lib/meanings";
 import { useCart } from "./CartProvider";
 import { CloseIcon } from "./Icons";
 
@@ -33,14 +32,13 @@ export function CartDrawer({
         </div>
         <div className="drawer-body">
           {items.length === 0 ? (
-            <p>הסל ריק עדיין. בחרו פריט יחיד מהחנות.</p>
+            <p>הסל ריק עדיין. בחרו פריט מהחנות.</p>
           ) : (
             items.map((item) => (
               <div className="cart-line" key={item.productId}>
                 <img src={item.image} alt="" />
                 <div>
                   <strong>{item.name}</strong>
-                  <div className="meaning-line">{item.meaning ? `ל${meaningLabel(item.meaning)}` : "פריט יחיד"}</div>
                   <div>{formatPrice(item.priceAgorot)}</div>
                   <button type="button" onClick={() => remove(item.productId)} style={{ background: "none", border: 0, color: "var(--orange)", cursor: "pointer", padding: 0, minHeight: 44 }}>
                     הסרה

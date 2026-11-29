@@ -7,7 +7,7 @@ export function Footer() {
       <div className="footer-grid">
         <div>
           <h3>{SITE.name}</h3>
-          <p>תכשיטי אבני חן בעבודת יד. כל פריט יחיד בעולם.</p>
+          <p>תכשיטים בעבודת יד.</p>
           <p>{SITE.hours}</p>
           <p>
             <a href={`https://wa.me/${SITE.whatsapp}`}>וואטסאפ</a>
@@ -24,11 +24,9 @@ export function Footer() {
               {cat.label}
             </Link>
           ))}
-          <Link href="/shop/new">חדש בסטודיו</Link>
         </div>
         <div>
           <h3>הסטודיו</h3>
-          <Link href="/meaning">אבנים ומשמעות</Link>
           <Link href="/lookbook">על הגוף</Link>
           <Link href="/about">על אביטל</Link>
           <Link href="/workshops">סדנאות</Link>

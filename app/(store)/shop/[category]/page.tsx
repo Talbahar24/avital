@@ -11,7 +11,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ category: string }> }) {
   const { category } = await params;
   if (category === "new") return { title: "חדש בסטודיו" };
-  if (category === "sold") return { title: "מצאו בית" };
+  if (category === "sold") return { title: "נמכרו" };
   return { title: categoryLabel(category) };
 }
 
@@ -24,7 +24,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
     const products = await getSoldProducts();
     return (
       <Suspense>
-        <Catalog products={products} title="פריטים שמצאו בית" blurb="ארכיון קטן של one piece שכבר יצאו מהסטודיו." />
+        <Catalog products={products} title="פריטים שנמכרו" blurb="פריטים שכבר יצאו מהסטודיו." />
       </Suspense>
     );
   }

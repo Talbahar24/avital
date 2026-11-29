@@ -2,8 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
-import { CATEGORIES, INVENTORY_MODES, METALS, PRODUCT_STATUSES, STONES } from "@/lib/constants";
-import { MEANINGS } from "@/lib/meanings";
+import { CATEGORIES, INVENTORY_MODES, METALS, PRODUCT_STATUSES } from "@/lib/constants";
 import { agorotToShekelsInput, shekelsToAgorot } from "@/lib/format";
 
 type ImageRow = { path: string; alt: string };
@@ -149,30 +148,10 @@ export function ProductForm({
           <input className="field" name="stockQty" type="number" min="0" defaultValue={product?.stockQty ?? 1} />
         </label>
       ) : (
-        <p>כמות נעולה על 1 לפריט יחיד.</p>
+        <p>הכמות נעולה על 1.</p>
       )}
-      <label>
-        אבן
-        <select className="field" name="stone" defaultValue={product?.stone || ""}>
-          <option value="">ללא</option>
-          {STONES.map((item) => (
-            <option key={item} value={item}>
-              {item}
-            </option>
-          ))}
-        </select>
-      </label>
-      <label>
-        משמעות
-        <select className="field" name="meaning" defaultValue={product?.meaning || ""}>
-          <option value="">ללא</option>
-          {MEANINGS.map((item) => (
-            <option key={item.slug} value={item.slug}>
-              {item.label}
-            </option>
-          ))}
-        </select>
-      </label>
+      <input type="hidden" name="stone" value="" />
+      <input type="hidden" name="meaning" value="" />
       <label>
         מתכת
         <select className="field" name="metal" defaultValue={product?.metal || ""}>

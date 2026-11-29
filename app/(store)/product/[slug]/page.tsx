@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AddToCart } from "@/components/AddToCart";
+import { FavoriteButton } from "@/components/FavoriteButton";
 import { ProductGallery } from "@/components/ProductGallery";
 import { ProductGrid } from "@/components/ProductCard";
 import { formatPrice, whatsappLink } from "@/lib/format";
 import { categoryLabel } from "@/lib/constants";
-import { meaningLabel } from "@/lib/meanings";
 import { getProductBySlug, getSimilarProducts, primaryImage } from "@/lib/products";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
@@ -35,20 +35,29 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       <div className="pdp">
         <ProductGallery images={product.images} name={product.name} />
         <div>
-          <h1>{product.name}</h1>
-          {product.stone ? <p className="script">{product.stone}</p> : null}
+          <div className="pdp-title">
+            <h1>{product.name}</h1>
+            <FavoriteButton
+              className="fav-btn fav-btn-inline"
+              item={{
+                slug: product.slug,
+                name: product.name,
+                priceAgorot: product.priceAgorot,
+                image: image?.path ?? "/images/brand/logo-crop.png",
+              }}
+            />
+          </div>
           <p className="price">
             {product.compareAtAgorot ? <span className="compare">{formatPrice(product.compareAtAgorot)}</span> : null}
             {formatPrice(product.priceAgorot)}
           </p>
-          {product.meaning ? <p className="meaning-line">ל{meaningLabel(product.meaning)}</p> : null}
           <AddToCart
             product={{
               id: product.id,
               slug: product.slug,
               name: product.name,
               priceAgorot: product.priceAgorot,
-              meaning: product.meaning,
+              meaning: "",
               status: product.status,
               stockQty: product.stockQty,
               inventoryMode: product.inventoryMode,
@@ -57,7 +66,6 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           />
           <p>
             כמות: 1
-            {product.inventoryMode === "one_piece" ? " · נעול לפריט יחיד" : ""}
           </p>
           {product.description ? (
             <div className="pdp-block">
@@ -65,13 +73,12 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               <p>{product.description}</p>
             </div>
           ) : null}
-          <div className="pdp-block">
-            <h2>חומרים</h2>
-            <p>
-              {product.stone ? `אבן: ${product.stone}. ` : ""}
-              {product.metal ? `מתכת: ${product.metal}.` : ""}
-            </p>
-          </div>
+          {product.metal ? (
+            <div className="pdp-block">
+              <h2>חומרים</h2>
+              <p>מתכת: {product.metal}.</p>
+            </div>
+          ) : null}
           {product.care ? (
             <div className="pdp-block">
               <h2>איך שומרים</h2>

@@ -1,7 +1,7 @@
 export const SITE = {
   name: "אביטל וטניק",
   brand: "Avital Jewellery",
-  instagram: process.env.NEXT_PUBLIC_INSTAGRAM ?? "https://www.instagram.com/avital_jewellery/",
+  instagram: process.env.NEXT_PUBLIC_INSTAGRAM ?? "https://www.instagram.com/av_jewelrystudio/",
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP ?? "972509054860",
   email: "hello@avitaljewellery.co.il",
   orderEmail: "avitalvatnik@gmail.com",
@@ -28,30 +28,14 @@ export const NAV = [
   { href: "/shop/earrings", label: "עגילים" },
   { href: "/shop/necklaces", label: "שרשראות" },
   { href: "/shop/bracelets", label: "צמידים" },
-  { href: "/meaning", label: "משמעות" },
   { href: "/lookbook", label: "על הגוף" },
   { href: "/workshops", label: "סדנאות" },
-] as const;
-
-export const STONES = [
-  "אמטיסט",
-  "קוורץ",
-  "טורקיז",
-  "ירקן",
-  "רוז קוורץ",
-  "סיטרין",
-  "לפיס",
-  "המטייט",
-  "אקוומרין",
-  "פנינה",
-  "מונסטון",
-  "ג'ספר",
 ] as const;
 
 export const METALS = ["כסף 925", "גולדפילד", "ציפוי זהב", "אחר"] as const;
 
 export const INVENTORY_MODES = [
-  { value: "one_piece", label: "פריט יחיד (one piece)" },
+  { value: "one_piece", label: "מלאי 1" },
   { value: "made_to_order", label: "לפי מידה" },
   { value: "stock", label: "מלאי רגיל" },
 ] as const;
@@ -85,15 +69,15 @@ export const DEFAULT_SHIPPING = {
   freeThresholdAgorot: 35000,
 };
 
-export const DEFAULT_POPULAR_SEARCHES = ["טבעת", "אמטיסט", "אומץ"];
+export const DEFAULT_POPULAR_SEARCHES = ["טבעת", "עגילים", "שרשרת"];
 
 export const SEO_BLURBS: Record<string, string> = {
-  shop: "תכשיטי אבני חן בעבודת יד, כל פריט יחיד בעולם. נולד בסטודיו של אביטל וטניק ולא חוזר אחרי שנמכר.",
-  rings: "טבעות one piece מאבני חן טבעיות, כל אחת עם כוונה. נמכרות פעם אחת בלבד.",
-  earrings: "עגילים בעבודת יד מאבני חן. כל זוג הוא פריט יחיד, עם משמעות שנבחרה לאבן.",
-  necklaces: "שרשראות קמע מאבני חן טבעיות. פריט אחד בעולם, נוצר בסטודיו ולא משוכפל.",
-  bracelets: "צמידי אבני חן בעבודת יד, כל אחד נולד פעם אחת ומוצא בית אחד.",
-  new: "מה שנולד עכשיו בסטודיו. פריטים חדשים, עדיין מחכים למי שייקח אותם הביתה.",
+  shop: "תכשיטים בעבודת יד מסטודיו של אביטל וטניק.",
+  rings: "טבעות בעבודת יד.",
+  earrings: "עגילים בעבודת יד.",
+  necklaces: "שרשראות בעבודת יד.",
+  bracelets: "צמידים בעבודת יד.",
+  new: "פריטים חדשים מהסטודיו.",
 };
 
 export function categoryLabel(slug: string) {

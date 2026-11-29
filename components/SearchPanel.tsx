@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { meaningLabel } from "@/lib/meanings";
 import { formatPrice } from "@/lib/format";
 import { CloseIcon } from "./Icons";
 
@@ -10,14 +9,13 @@ type Hit = {
   slug: string;
   name: string;
   priceAgorot: number;
-  meaning: string;
   image: string | null;
 };
 
 export function SearchPanel({ onClose }: { onClose: () => void }) {
   const [q, setQ] = useState("");
   const [hits, setHits] = useState<Hit[]>([]);
-  const [popular, setPopular] = useState<string[]>(["טבעת", "אמטיסט", "אומץ"]);
+  const [popular, setPopular] = useState<string[]>(["טבעת", "עגילים", "שרשרת"]);
 
   useEffect(() => {
     fetch("/api/search?popular=1")
@@ -61,7 +59,7 @@ export function SearchPanel({ onClose }: { onClose: () => void }) {
             autoFocus
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="שם, אבן או משמעות"
+            placeholder="חיפוש תכשיט"
             aria-label="חיפוש בחנות"
           />
           {q.trim().length < 2 ? (
@@ -88,7 +86,6 @@ export function SearchPanel({ onClose }: { onClose: () => void }) {
                     <strong>{hit.name}</strong>
                     <br />
                     {formatPrice(hit.priceAgorot)}
-                    {hit.meaning ? ` · ל${meaningLabel(hit.meaning)}` : ""}
                   </span>
                 </Link>
               ))}

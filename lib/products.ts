@@ -1,6 +1,5 @@
 import { prisma } from "./prisma";
 import { releaseExpiredReservations } from "./inventory";
-import { meaningLabel } from "./meanings";
 
 export type ProductWithImages = Awaited<ReturnType<typeof getActiveProducts>>[number];
 
@@ -55,34 +54,17 @@ export async function getProductBySlug(slug: string) {
 export async function getSimilarProducts(product: {
   id: string;
   category: string;
-  meaning: string;
 }) {
   await releaseExpiredReservations();
-  const sameMeaning = product.meaning
-    ? await prisma.product.findMany({
-        where: {
-          id: { not: product.id },
-          status: { in: ["active", "reserved"] },
-          meaning: product.meaning,
-        },
-        include: imageOrder,
-        take: 4,
-      })
-    : [];
-
-  if (sameMeaning.length >= 4) return sameMeaning;
-
-  const extra = await prisma.product.findMany({
+  return prisma.product.findMany({
     where: {
-      id: { notIn: [product.id, ...sameMeaning.map((item) => item.id)] },
+      id: { not: product.id },
       status: { in: ["active", "reserved"] },
       category: product.category,
     },
     include: imageOrder,
-    take: 4 - sameMeaning.length,
+    take: 4,
   });
-
-  return [...sameMeaning, ...extra];
 }
 
 export async function searchProducts(query: string) {
@@ -92,9 +74,7 @@ export async function searchProducts(query: string) {
   const all = await getActiveProducts();
   const needle = q.toLowerCase();
   return all.filter((product) => {
-    const hay = [product.name, product.stone, product.meaning, meaningLabel(product.meaning), product.description]
-      .join(" ")
-      .toLowerCase();
+    const hay = [product.name, product.description, product.metal].join(" ").toLowerCase();
     return hay.includes(needle);
   });
 }

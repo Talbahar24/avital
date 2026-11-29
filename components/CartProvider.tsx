@@ -56,7 +56,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     let reason = "";
     setItems((current) => {
       if (current.some((row) => row.productId === item.productId)) {
-        reason = "הפריט כבר בסל. זה פריט יחיד.";
+        reason = "הפריט כבר בסל.";
         return current;
       }
       return [...current, { ...item, qty: 1 }];

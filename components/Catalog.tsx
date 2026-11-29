@@ -2,8 +2,6 @@
 
 import { useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { STONES } from "@/lib/constants";
-import { MEANINGS, meaningLabel } from "@/lib/meanings";
 import { ProductGrid } from "./ProductCard";
 
 type Product = {
@@ -33,8 +31,6 @@ export function Catalog({
   const params = useSearchParams();
   const [drawer, setDrawer] = useState(false);
 
-  const meaning = params.get("meaning") || "";
-  const stone = params.get("stone") || "";
   const availability = params.get("availability") || "available";
   const sort = params.get("sort") || "newest";
   const max = Number(params.get("max") || 0);
@@ -48,8 +44,6 @@ export function Catalog({
 
   const filtered = useMemo(() => {
     let list = [...products];
-    if (meaning) list = list.filter((item) => item.meaning === meaning);
-    if (stone) list = list.filter((item) => item.stone === stone);
     if (max) list = list.filter((item) => item.priceAgorot <= max * 100);
     if (availability === "available") list = list.filter((item) => item.status === "active");
     if (availability === "sold") list = list.filter((item) => item.status === "sold");
@@ -60,36 +54,10 @@ export function Catalog({
       return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
     });
     return list;
-  }, [products, meaning, stone, availability, sort, max]);
+  }, [products, availability, sort, max]);
 
   const filters = (
     <div className="filters">
-      <div>
-        <h3>משמעות</h3>
-        <label>
-          <input type="radio" name="meaning" checked={!meaning} onChange={() => setParam("meaning", "")} />
-          הכל
-        </label>
-        {MEANINGS.map((item) => (
-          <label key={item.slug}>
-            <input type="radio" name="meaning" checked={meaning === item.slug} onChange={() => setParam("meaning", item.slug)} />
-            {item.label}
-          </label>
-        ))}
-      </div>
-      <div>
-        <h3>אבן</h3>
-        <label>
-          <input type="radio" name="stone" checked={!stone} onChange={() => setParam("stone", "")} />
-          הכל
-        </label>
-        {STONES.map((item) => (
-          <label key={item}>
-            <input type="radio" name="stone" checked={stone === item} onChange={() => setParam("stone", item)} />
-            {item}
-          </label>
-        ))}
-      </div>
       <div>
         <h3>מחיר עד</h3>
         <select className="field" value={max || ""} onChange={(e) => setParam("max", e.target.value)}>
@@ -107,7 +75,7 @@ export function Catalog({
         </label>
         <label>
           <input type="radio" name="availability" checked={availability === "all"} onChange={() => setParam("availability", "all")} />
-          כולל מה שמצא בית
+          כולל מה שנמכר
         </label>
       </div>
       <button
@@ -174,8 +142,4 @@ export function Catalog({
       ) : null}
     </section>
   );
-}
-
-export function meaningFilterLabel(slug: string) {
-  return meaningLabel(slug);
 }

@@ -9,8 +9,10 @@ export function middleware(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
+  const host = request.headers.get("host")?.split(":")[0] ?? request.nextUrl.hostname;
+  const isLocal = host === "localhost" || host === "127.0.0.1" || host === "::1";
   const isAdmin = pathname.startsWith("/admin") || pathname.startsWith("/api/admin");
-  if (!isAdmin && pathname !== "/maintenance") {
+  if (!isLocal && !isAdmin && pathname !== "/maintenance") {
     const url = request.nextUrl.clone();
     url.pathname = "/maintenance";
     return NextResponse.rewrite(url);

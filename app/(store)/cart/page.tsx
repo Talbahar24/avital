@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { formatPrice } from "@/lib/format";
-import { meaningLabel } from "@/lib/meanings";
 import { useCart } from "@/components/CartProvider";
 
 export default function CartPage() {
@@ -28,7 +27,6 @@ export default function CartPage() {
                   <Link href={`/product/${item.slug}`}>
                     <strong>{item.name}</strong>
                   </Link>
-                  <div className="meaning-line">{item.meaning ? `ל${meaningLabel(item.meaning)}` : ""}</div>
                   <div>{formatPrice(item.priceAgorot)}</div>
                   <button type="button" onClick={() => remove(item.productId)} style={{ background: "none", border: 0, color: "var(--orange)", cursor: "pointer" }}>
                     הסרה

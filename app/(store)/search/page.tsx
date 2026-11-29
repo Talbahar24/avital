@@ -19,7 +19,7 @@ export default async function SearchPage({
     <section className="section wrap">
       <h1>חיפוש</h1>
       <form action="/search">
-        <input className="field" name="q" defaultValue={q} placeholder="שם, אבן או משמעות" />
+        <input className="field" name="q" defaultValue={q} placeholder="חיפוש תכשיט" />
       </form>
       {q.trim().length < 2 ? (
         <div className="chips">

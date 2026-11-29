@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { meaningLabel } from "@/lib/meanings";
 import { useCart } from "./CartProvider";
 
 export function AddToCart({
@@ -28,7 +27,7 @@ export function AddToCart({
     return (
       <p className="one-piece">
         <button className="buy-btn" type="button" disabled>
-          {product.inventoryMode === "one_piece" ? "הפריט מצא בית" : "אזל מהמלאי"}
+          אזל מהמלאי
         </button>
       </p>
     );
@@ -58,10 +57,6 @@ export function AddToCart({
       >
         הוספה לסל
       </button>
-      <p className="one-piece">
-        פריט יחיד. כשיימכר, הוא לא יחזור.
-        {product.meaning ? ` נוצר ל${meaningLabel(product.meaning)}.` : ""}
-      </p>
       {message ? <p className="error">{message}</p> : null}
     </div>
   );

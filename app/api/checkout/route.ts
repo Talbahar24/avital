@@ -58,7 +58,7 @@ export async function POST(request: NextRequest) {
   if (!reserved.ok) {
     const failed = products.find((item) => item.id === reserved.failedId);
     return NextResponse.json(
-      { error: failed ? `הפריט ${failed.name} בדיוק מצא בית` : "הפריט כבר נמכר" },
+      { error: failed ? `הפריט ${failed.name} כבר נמכר` : "הפריט כבר נמכר" },
       { status: 409 },
     );
   }
